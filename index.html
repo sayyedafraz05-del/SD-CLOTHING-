@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SD CLOTHING — Timeless Style. Modern Man.</title>
+    <meta name="description" content="Discover premium men's fashion crafted for comfort, confidence and everyday elegance. SD CLOTHING — Wear Confidence. Define Style.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a1a1a;
+            background-color: #fff;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Announcement Bar */
+        .announcement-bar {
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        .announcement-bar span {
+            color: #d4c5b0;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: #fff;
+            border-bottom: 1px solid #f0f0f0;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            color: #000;
+            line-height: 1.2;
+        }
+
+        .logo span {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.35em;
+            font-weight: 400;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #333;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #000;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .nav-icons a {
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: #000;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: #000;
+            color: #fff;
+            font-size: 9px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 85vh;
+            min-height: 600px;
+            max-height: 800px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center 20%;
+            background-repeat: no-repeat;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.05) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 80px;
+            max-width: 700px;
+            color: #fff;
+            animation: fadeUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-tag {
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #d4c5b0;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 6vw, 76px);
+            line-height: 1.05;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.75);
+            max-width: 420px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 38px;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 500;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #fff;
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .btn-outline:hover {
+            background-color: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background-color: #faf9f7;
+            border-bottom: 1px solid #eee;
+            padding: 28px 0;
+        }
+
+        .trust-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .trust-item i {
+            font-size: 22px;
+            color: #555;
+        }
+
+        .trust-text strong {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .trust-text span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 44px);
+            color: #111;
+            margin-bottom: 10px;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: #888;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .category-card {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .category-image {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.05);
+        }
+
+        .category-name {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #222;
+        }
+
+        .category-link {
+            font-size: 11px;
+            color: #999;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .category-card:hover .category-link {
+            color: #000;
+        }
+
+        /* Editorial Section */
+        .editorial {
+            background-color: #faf9f7;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 0;
+            padding: 0;
+        }
+
+        .editorial-image {
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .editorial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-play-btn {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.9);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #000;
+            transition: all 0.3s ease;
+        }
+
+        .video-play-btn:hover {
+            background-color: #fff;
+            transform: scale(1.08);
+        }
+
+        .editorial-content {
+            padding: 60px 80px;
+        }
+
+        .editorial-content .section-tag {
+            text-align: left;
+        }
+
+        .editorial-title {
+            font-size: clamp(30px, 3.5vw, 40px);
+            margin-bottom: 24px;
+            color: #111;
+            line-height: 1.2;
+        }
+
+        .editorial-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 40px;
+            max-width: 400px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .stat-item p {
+            font-size: 11px;
+            color: #999;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+
+        .product-card {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-image {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background-color: #f8f8f8;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.04);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #fff;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .product-price {
+            font-size: 13px;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-price .old-price {
+            text-decoration: line-through;
+            color: #bbb;
+            font-weight: 400;
+            margin-left: 6px;
+            font-size: 12px;
+        }
+
+        .product-rating {
+            font-size: 11px;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stars {
+            color: #c9a96e;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .view-all {
+            text-align: right;
+            margin-top: 30px;
+        }
+
+        .view-all a {
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #333;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-all a:hover {
+            color: #000;
+            gap: 12px;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: #111;
+            color: #fff;
+            padding: 70px 0;
+        }
+
+        .newsletter-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .newsletter-text p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 440px;
+            width: 100%;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            background-color: #222;
+            border: 1px solid #333;
+            color: #fff;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #777;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background-color: #d4c5b0;
+            color: #111;
+            border: none;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #c4b59f;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0a0a0a;
+            color: #fff;
+            padding: 70px 0 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px 50px;
+        }
+
+        .footer-brand .logo {
+            color: #fff;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+            max-width: 280px;
+            margin-bottom: 24px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            background-color: #d4c5b0;
+            border-color: #d4c5b0;
+            color: #111;
+        }
+
+        .footer-col h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul a {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            transition: color 0.2s ease;
+        }
+
+        .footer-col ul a:hover {
+            color: #d4c5b0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 24px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .footer-bottom-links a:hover {
+            color: #d4c5b0;
+        }
+
+        /* Chat Button */
+        .chat-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: #111;
+            color: #fff;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-btn:hover {
+            background-color: #d4c5b0;
+            color: #111;
+            transform: scale(1.08);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .hero-content {
+                padding: 0 50px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .editorial {
+                grid-template-columns: 1fr;
+            }
+            .editorial-image {
+                height: 400px;
+            }
+            .editorial-content {
+                padding: 50px 40px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+            .trust-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+            .nav-inner {
+                padding: 16px 24px;
+            }
+            .hero {
+                height: 70vh;
+                min-height: 500px;
+            }
+            .hero-content {
+                padding: 0 24px;
+            }
+            .hero-title {
+                font-size: 40px;
+            }
+            .hero-sub {
+                font-size: 14px;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .newsletter-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .newsletter-form {
+                max-width: 100%;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 24px 40px;
+            }
+            .footer-bottom {
+                padding: 20px 24px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .trust-inner {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 0 24px;
+            }
+            .trust-item {
+                justify-content: flex-start;
+            }
+            .editorial-content {
+                padding: 40px 24px;
+            }
+            .hero-buttons .btn {
+                padding: 13px 28px;
+                font-size: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .product-name {
+                font-size: 12px;
+            }
+            .product-price {
+                font-size: 12px;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .newsletter-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        FREE SHIPPING ON ORDERS ABOVE <span>₹1999</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                SD CLOTHING
+                <span>MEN'S WEAR</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">New Arrivals</a></li>
+                <li><a href="#">Collections</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Manufacturing</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" aria-label="Search"><i class="fas fa-search"></i></a>
+                <a href="#" aria-label="Account"><i class="far fa-user"></i></a>
+                <a href="#" aria-label="Wishlist"><i class="far fa-heart"></i></a>
+                <a href="#" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <button class="mobile-toggle" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&q=80&auto=format&fit=crop');"></div>
+        <div class="hero-content">
+            <div class="hero-tag">New Collection</div>
+            <h1 class="hero-title">Timeless Style.<br>Modern Man.</h1>
+            <p class="hero-sub">Discover premium men's fashion crafted for comfort, confidence and everyday elegance.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Shop Now</a>
+                <a href="#" class="btn btn-outline">Explore Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-inner">
+            <div class="trust-item">
+                <i class="fas fa-truck"></i>
+                <div class="trust-text">
+                    <strong>Free Shipping</strong>
+                    <span>On all orders over ₹1999</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-undo-alt"></i>
+                <div class="trust-text">
+                    <strong>Easy Returns</strong>
+                    <span>30-day return policy</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-shield-alt"></i>
+                <div class="trust-text">
+                    <strong>Secure Payment</strong>
+                    <span>100% secure checkout</span>
+                </div>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-headset"></i>
+                <div class="trust-text">
+                    <strong>Support</strong>
+                    <span>24/7 customer support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Shop by Category</div>
+                <h2 class="section-title">Explore Our Collections</h2>
+            </div>
+            <div class="categories-grid">
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&q=80&auto=format&fit=crop" alt="New Arrivals" loading="lazy">
+                    </div>
+                    <div class="category-name">New Arrivals</div>
+                    <div class="category-link">Shop Now →</div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80&auto=format&fit=crop" alt="Shirts" loading="lazy">
+                    </div>
+                    <div class="category-name">Shirts</div>
+                    <div class="category-link">Shop Now →</div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=400&q=80&auto=format&fit=crop" alt="Trousers" loading="lazy">
+                    </div>
+                    <div class="category-name">Trousers</div>
+                    <div class="category-link">Shop Now →</div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&q=80&auto=format&fit=crop" alt="Outerwear" loading="lazy">
+                    </div>
+                    <div class="category-name">Outerwear</div>
+                    <div class="category-link">Shop Now →</div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80&auto=format&fit=crop" alt="T-Shirts" loading="lazy">
+                    </div>
+                    <div class="category-name">T-Shirts</div>
+                    <div class="category-link">Shop Now →</div>
+                </a>
+                <a href="#" class="category-card">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&q=80&auto=format&fit=crop" alt="Blazers" loading="lazy">
+                    </div>
+                    <div class="category-name">Blazers</div>
+                    <div class="category-link">Shop Now →</div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial / Brand Story -->
+    <section class="editorial">
+        <div class="editorial-image">
+            <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?w=900&q=80&auto=format&fit=crop" alt="SD Clothing craftsmanship" loading="lazy">
+            <button class="video-play-btn" aria-label="Play video">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+        <div class="editorial-content">
+            <div class="section-tag">Our Story</div>
+            <h2 class="editorial-title">Crafted for Quality.<br>Designed for You.</h2>
+            <p class="editorial-desc">At SD Clothing, we believe in timeless style, premium fabrics, and attention to detail. Every piece is made to elevate how you look and feel — crafted for the modern man who values quality without compromise.</p>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>10K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Premium Styles</p>
+                </div>
+                <div class="stat-item">
+                    <h3>30+</h3>
+                    <p>Countries</p>
+                </div>
+                <div class="stat-item">
+                    <h3>98%</h3>
+                    <p>Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Best Sellers</div>
+                <h2 class="section-title">Most Loved Pieces</h2>
+                <p class="section-sub">Our best-selling styles, curated for the modern man.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=400&q=80&auto=format&fit=crop" alt="Premium Cotton Polo" loading="lazy">
+                        <div class="product-actions">
+                            <button class="icon-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                            <button class="icon-btn" aria-label="Quick view"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-name">Premium Cotton Polo</div>
+                    <div class="product-price">₹1,499 <span class="old-price">₹1,999</span></div>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span> (42)
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&q=80&auto=format&fit=crop" alt="Linen Blend Shirt" loading="lazy">
+                        <div class="product-actions">
+                            <button class="icon-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                            <button class="icon-btn" aria-label="Quick view"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-name">Linen Blend Shirt</div>
+                    <div class="product-price">₹1,899 <span class="old-price">₹2,499</span></div>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span> (28)
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&q=80&auto=format&fit=crop" alt="Overshirt Jacket" loading="lazy">
+                        <div class="product-actions">
+                            <button class="icon-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                            <button class="icon-btn" aria-label="Quick view"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-name">Overshirt Jacket</div>
+                    <div class="product-price">₹2,499 <span class="old-price">₹3,299</span></div>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span> (56)
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&q=80&auto=format&fit=crop" alt="Tailored Fit Chinos" loading="lazy">
+                        <div class="product-actions">
+                            <button class="icon-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                            <button class="icon-btn" aria-label="Quick view"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-name">Tailored Fit Chinos</div>
+                    <div class="product-price">₹1,699 <span class="old-price">₹2,199</span></div>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span> (33)
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?w=400&q=80&auto=format&fit=crop" alt="Crew Neck Sweater" loading="lazy">
+                        <div class="product-actions">
+                            <button class="icon-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                            <button class="icon-btn" aria-label="Quick view"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-name">Crew Neck Sweater</div>
+                    <div class="product-price">₹2,199 <span class="old-price">₹2,899</span></div>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span> (61)
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="#">View All Products <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-inner">
+            <div class="newsletter-text">
+                <h3>Join the SD Clothing Community</h3>
+                <p>Sign up and get 10% off your first order.</p>
+            </div>
+            <form class="newsletter-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    SD CLOTHING
+                    <span>MEN'S WEAR</span>
+                </div>
+                <p>Premium men's fashion and apparel manufacturing. Crafted for quality, designed for you.</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Collections</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Shirts</a></li>
+                    <li><a href="#">Trousers</a></li>
+                    <li><a href="#">Outerwear</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Support</h4>
+                <ul>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Returns & Exchanges</a></li>
+                    <li><a href="#">Track Your Order</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Manufacturing</a></li>
+                    <li><a href="#">Wholesale</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SD Clothing. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Shipping Policy</a>
+                <a href="#">Return Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Button -->
+    <button class="chat-btn" aria-label="Chat with SD Clothing Assistant">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 10);
+        });
+    </script>
+</body>
+</html>
